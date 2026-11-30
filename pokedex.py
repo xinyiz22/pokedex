@@ -40,7 +40,7 @@ poke()
 #Based on user input, show all moves that a pokemon could learn based on their type. For example, if Charizard is fire/fyling, show all fire and flying moves. HINT import the moves.json file too!
 
 import json
-move = open("./moves.json", encoding="utf8")
+moves = open("./moves.json", encoding="utf8")
 cheese = json.load(moves.file)
 def apple():
     ask = input("What pokemon's possible moves would you like to see?")
