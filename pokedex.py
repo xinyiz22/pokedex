@@ -41,12 +41,14 @@ poke()
 
 import json
 moves = open("./moves.json", encoding="utf8")
-cheese = json.load(moves.file)
+cheese = json.load(moves)
 def apple():
     ask = input("What pokemon's possible moves would you like to see?")
-    for moves in cheese:
-        if ask.lower() in pokemon["name"]["english"].lower():
-            print(pokemon["name"]["english"])                                                   
+    if ask["name"]["english"] in cheese["name"]["english"]:
+        for moves in cheese:
+            print(moves["ename"])
+        # if moves.lower() in pokemon["name"]["english"].lower():
+        #     print(pokemon["name"]["english"])                                                   
         else:                                                                                                                               
             print(f"Theres no valid {ask} pokemon move")   
 apple()
