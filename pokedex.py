@@ -26,6 +26,10 @@ def type():
         print(f"Theres no valid {question}type")
 type()
 
+import json
+moves = open("./moves.json", encoding="utf8")
+cheese = json.load(moves)
+
 def poke():
     ask = input("What kind of pokemon are you looking for?")
     found = False
@@ -35,20 +39,25 @@ def poke():
             found=True                                                      
     if not found:                                                                                                                               
         print(f"Theres no valid {ask} pokemon")   
+    banana = input("What pokemon's possible moves would you like to see?")
+    if ask["name"]["english"] in cheese["name"]["english"]:
+        for moves in cheese:
+            print(moves["ename"])                                        
+        else:                                                                                                                               
+            print(f"Theres no valid {ask} pokemon move")   
 poke()
 
 #Based on user input, show all moves that a pokemon could learn based on their type. For example, if Charizard is fire/fyling, show all fire and flying moves. HINT import the moves.json file too!
 
-import json
-moves = open("./moves.json", encoding="utf8")
-cheese = json.load(moves)
-def apple():
-    ask = input("What pokemon's possible moves would you like to see?")
-    if ask["name"]["english"] in cheese["name"]["english"]:
-        for moves in cheese:
-            print(moves["ename"])
-        # if moves.lower() in pokemon["name"]["english"].lower():
-        #     print(pokemon["name"]["english"])                                                   
-        else:                                                                                                                               
-            print(f"Theres no valid {ask} pokemon move")   
-apple()
+# import json
+# moves = open("./moves.json", encoding="utf8")
+# cheese = json.load(moves)
+# check for type, return ename
+# def apple():
+#     ask = input("What pokemon's possible moves would you like to see?")
+#     if ask["name"]["english"] in cheese["name"]["english"]:
+#         for moves in cheese:
+#             print(moves["ename"])                                        
+#         else:                                                                                                                               
+#             print(f"Theres no valid {ask} pokemon move")   
+# apple()
