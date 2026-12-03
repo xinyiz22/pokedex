@@ -26,10 +26,6 @@ def type():
         print(f"Theres no valid {question}type")
 type()
 
-import json
-moves = open("./moves.json", encoding="utf8")
-cheese = json.load(moves)
-
 def poke():
     ask = input("What kind of pokemon are you looking for?")
     found = False
@@ -37,14 +33,33 @@ def poke():
         if ask.lower() in pokemon["name"]["english"].lower():
             print(pokemon["name"]["english"])
             found=True                                                      
-    if not found:                                                                                                                               
-        print(f"Theres no valid {ask} pokemon")   
+    if found==False:                                                                                                                               
+        print(f"Theres no valid {ask} pokemon")  
+poke()
+
+moves = open("./moves.json", encoding="utf8")
+cheese = json.load(moves)
+
+def cookie():
     banana = input("What pokemon's possible moves would you like to see?")
-    if ask["name"]["english"] in cheese["name"]["english"]:
-        for moves in cheese:
-            print(moves["ename"])                                        
-        else:                                                                                                                               
-            print(f"Theres no valid {ask} pokemon move")   
+    for pokemon in data:
+        if banana.lower() in pokemon["name"]["english"].lower():
+            for moves in cheese:
+                if moves['type'] in pokemon["type"]:
+                    print(moves["ename"])
+            break
+cookie()
+
+    #     x+=1
+    #     if banana.lower() in pokemon["name"]["english"].lower():
+    #         y=x
+    #         z=True                                       
+    # if z==True:                                                                                                                               
+    #     print(f"There are no valid pokemon for {banana}")
+    #     if moves['type'] in pokemon['type']:
+    #         print(moves["ename"])
+
+#find id and append to list
 poke()
 
 #Based on user input, show all moves that a pokemon could learn based on their type. For example, if Charizard is fire/fyling, show all fire and flying moves. HINT import the moves.json file too!
